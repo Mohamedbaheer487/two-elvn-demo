@@ -1,0 +1,10 @@
+
+:root{--bg:#0a0a0a;--fg:#f2f2f2;--muted:#9a9a9a;--card:#141414;--line:#262626;--soft:#1e1e1e;--acc:#f2f2f2;--acc-ink:#0a0a0a;--acc2:#fff;--navbg:rgba(10,10,10,.85);
+--hf:'Archivo Narrow','Archivo',sans-serif;--bf:Archivo,system-ui,sans-serif;--hw:700;--tt:uppercase;--ls:-.01em;--h1:clamp(58px,10vw,150px);--h2:clamp(44px,6vw,88px);--cr:6px;--cr2:8px;--br:4px;--lr:6px;
+--sbg:#f2f2f2;--sfg:#0a0a0a;--mapf:grayscale(1) invert(.92);--hshade:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,.4) 40%,rgba(0,0,0,.96))}
+h1,h2{line-height:.92}.kick{color:#bdbdbd}.btn{text-transform:uppercase;letter-spacing:.1em;font-size:13px}
+.card{border-radius:6px}.ci{height:260px;filter:grayscale(.15)}.go{color:#fff}
+.reels{--rc:4}.strip div{font-size:30px;font-weight:700}
+.chips button.on{background:#f2f2f2;color:#0a0a0a}.msg.ok{background:#16261b;border-color:#2f5d3c;color:#bfe8cb}.msg.err{background:#2b1512;border-color:#6d2a1f;color:#ffc9bf}
+input,textarea{background:#101010}.pts i{background:#1e1e1e;color:#fff}
+html[lang=ar] h1{font-size:clamp(46px,8vw,110px)}
