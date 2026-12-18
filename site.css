@@ -79,3 +79,9 @@ footer{border-top:1px solid var(--line);padding:44px 0;font-size:14px;color:var(
 html[lang=ar] body,html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3,html[lang=ar] .btn,html[lang=ar] button,html[lang=ar] input,html[lang=ar] textarea,html[lang=ar] .logo,html[lang=ar] .strip div,html[lang=ar] .stats b{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;letter-spacing:0;text-transform:none}
 html[lang=ar] h1{font-size:clamp(40px,6vw,80px);line-height:1.2;font-weight:700}html[lang=ar] h2{font-size:clamp(30px,4.2vw,54px);line-height:1.25;font-weight:700}html[lang=ar] h1 em,html[lang=ar] h2 em{font-style:normal}
 html[lang=ar] .kick,html[lang=ar] .step>b{letter-spacing:0}
+
+.soc{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.soc>a{text-decoration:none;color:var(--fg)}
+.sicons{display:flex;gap:10px}.sicons a{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--fg);transition:.2s}.sicons a:hover{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}.sicons svg{width:19px;height:19px}
+.follow{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}.follow a{display:flex;align-items:center;gap:12px;padding:12px 20px 12px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);text-decoration:none;transition:.2s}.follow a:hover{border-color:var(--acc);transform:translateY(-2px)}.follow svg{width:26px;height:26px;color:var(--acc2,var(--acc))}.follow span{display:flex;flex-direction:column;line-height:1.25}.follow b{font-size:15px}.follow small{font-size:12px;color:var(--muted)}
+.navsoc{display:flex;gap:4px;align-items:center}.navsoc a{width:34px;height:34px;display:grid;place-items:center;color:inherit;opacity:.8}.navsoc a:hover{opacity:1}.navsoc svg{width:18px;height:18px}
+@media(max-width:900px){.navsoc{display:none}}

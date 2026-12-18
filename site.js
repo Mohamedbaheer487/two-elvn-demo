@@ -1,3 +1,6 @@
+const ICO={Instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',Facebook:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1.3 1.3-1.3H17V2.3h-2.6C11.6 2.3 10.5 4 10.5 6.6v1.9H8v3.3h2.5V22H14V11.8h2.7l.4-3.3z"/></svg>',TikTok:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.1-2.8V9.2a6.2 6.2 0 1 0 5.4 6.2V8.6a7.7 7.7 0 0 0 4.4 1.4V6.7c-2.4 0-4.4-2-4.4-4.7z"/></svg>',Links:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',WhatsApp:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>'};
+const socAll=()=>[...CFG.socials,{n:"WhatsApp",u:"https://wa.me/"+CFG.wa}];
+const socIcons=()=>`<div class="sicons">${socAll().map(s=>`<a target="_blank" rel="noopener" href="${s.u}" aria-label="${s.n}" title="${s.n}">${ICO[s.n]||ICO.Links}</a>`).join('')}</div>`;
 /* Nova demo engine: builds the public website from CFG (data.js). EN/AR by <html lang>. */
 (() => {
 const C = CFG, AR = S.AR, X = (e, a) => AR ? a : e, L = S.L, esc = S.esc;
@@ -12,7 +15,7 @@ const B = C.book;
 let html = `
 <header class="nav" id="nav"><div class="wrap in">
   <a class="logo" href="#top"><img src="${C.logo}" alt="${esc(C.name)} logo"><span>${esc(AR ? (C.nameAr || C.name) : C.name)}</span></a>
-  <nav class="links"><a href="#items">${L(C.itemsNav)}</a><a href="#reels">${X('Gallery','معرض الأعمال')}</a><a href="#why">${X('Why us','لماذا نحن')}</a><a href="#visit">${X('Visit','موقعنا')}</a></nav>
+  <nav class="links"><a href="#items">${L(C.itemsNav)}</a><a href="#reels">${X('Gallery','معرض الأعمال')}</a><a href="#why">${X('Why us','لماذا نحن')}</a><a href="#visit">${X('Visit','موقعنا')}</a></nav><span class="navsoc">${C.socials.filter(s=>s.n!=='Links').map(s=>`<a target="_blank" rel="noopener" href="${s.u}" aria-label="${s.n}">${ICO[s.n]}</a>`).join('')}</span>
   <div class="nr"><a class="lang" href="${otherLang}">${AR ? 'English' : 'العربية'}</a><a class="btn bp sm" href="#book">${L(B.cta)}</a></div>
 </div></header>
 <section class="hero hero-${C.hero.variant}" id="top">
@@ -36,6 +39,7 @@ let html = `
 <section id="reels"><div class="wrap">
   <div class="rv head"><span class="kick">${L(C.reelsKick)}</span><h2>${L(C.reelsTitle)}</h2><p class="sub">${X('Real videos from our Instagram. Tap a video for sound.', 'فيديوهات حقيقية من حسابنا على إنستجرام. اضغط على الفيديو لتشغيل الصوت.')}</p></div>
   <div class="reels rv">${C.reels.map(r => `<div class="rl"><video muted loop playsinline preload="metadata" poster="${r.poster}" src="${r.src}"></video><small>${L(r.label)}</small><b class="snd">🔊</b></div>`).join('')}</div>
+  <div class="follow rv">${C.socials.map(s=>`<a target="_blank" rel="noopener" href="${s.u}">${ICO[s.n]||ICO.Links}<span>${s.h?('<b dir="ltr">'+s.h+'</b>'):''}<small>${s.n==='Links'?X('All our links','كل روابطنا'):X('Follow us on '+s.n,'تابعنا على '+s.n)}</small></span></a>`).join('')}</div>
 </div></section>
 <section id="why"><div class="wrap why">
   <div class="wimg rv"><img src="${C.why.img}" alt="" loading="lazy"></div>
@@ -63,7 +67,7 @@ let html = `
   <div class="places rv">${C.visit.places.map(p => `<div class="place"><b>${L(p.name)}</b><p>${L(p.addr)}</p>${p.hours ? `<p class="mut">${L(p.hours)}</p>` : ''}<a class="btn bo sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.map)}">${X('Directions', 'الاتجاهات')}</a></div>`).join('')}</div>
   <div class="map rv"><iframe loading="lazy" title="Map" src="https://www.google.com/maps?q=${encodeURIComponent(C.visit.places[0].map)}&output=embed"></iframe></div>
 </div></section>
-<footer><div class="wrap"><div class="fl"><img src="${C.logo}" alt=""><b>${esc(C.name)}</b></div><p class="soc">${C.socials.map(s => `<a target="_blank" rel="noopener" href="${s.u}">${s.n}</a>`).join(' · ')} · <a href="tel:${tel}" dir="ltr">${C.phoneShow}</a></p><p class="demo">${L(C.demoNote)}</p></div></footer>
+<footer><div class="wrap"><div class="fl"><img src="${C.logo}" alt=""><b>${esc(C.name)}</b></div><p class="soc">${socIcons()}<a href="tel:${tel}" dir="ltr">${C.phoneShow}</a></p><p class="demo">${L(C.demoNote)}</p></div></footer>
 <a class="waf" target="_blank" rel="noopener" href="${wa(X(`Hello ${C.name}, I have a question.`, `مرحبًا ${C.nameAr || C.name}، لدي سؤال.`))}" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg></a>`;
 app.innerHTML = html;
 
